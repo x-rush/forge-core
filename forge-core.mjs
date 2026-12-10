@@ -453,11 +453,13 @@ export function syncFalRegistry(REG, ARCHIVE, { modelsKey = null } = {}) {
 export function checkRegistryAgainstSchemas({ REG, FAL, REP, modelsKey = null, label = '' }) {
   const key = modelsKey ?? (REG.models ? 'models' : 'video_models');
   const fails = [], notes = [];
+  let checked = 0;
   for (const [alias, m] of Object.entries(REG[key])) {
     for (const [ch, cfg] of Object.entries(m.channels ?? {})) {
       if (!cfg.ops) continue;
       for (const [op, oc] of Object.entries(cfg.ops)) {
         const inputFields = Object.values(oc.inputs ?? {}).map((x) => x.field);
+        checked++;
         if (ch === 'fal') {
           if (oc.schema?.status !== 'archived') continue;
           const e = Object.values(FAL).find((x) => x.path === (oc.schema.path ?? oc.path));
@@ -475,5 +477,5 @@ export function checkRegistryAgainstSchemas({ REG, FAL, REP, modelsKey = null, l
     }
   }
   if (label) notes.unshift(`[${label}]`);
-  return { fails, notes };
+  return { fails, notes, checked };
 }
