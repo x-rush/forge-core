@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // forge-core 自检：价格解析/估价（用真实 fal 目录价文本样本；不联网）
 import assert from 'node:assert/strict';
-import { calibrateModelPrice, estimateUsd, parsePerSecond } from '../forge-core.mjs';
+import { calibrateModelPrice, estimateUsd, parsePerSecond, falActualCost } from '../forge-core.mjs';
 
 const samples = {
   wan30: ['For every second of video you generate, you will be charged **$0.05** **480p**, **$0.10** **720p**, or **$0.20** **1080p**. For example, a **5s** video at **720p** will cost **$0.50**.'],
@@ -22,4 +22,7 @@ assert.equal(tiers(samples.grok).length, 4);
 assert.equal(estimateUsd({ kind: 'per_image', tiers: [{ criteria: { quality: 'medium', resolution: '1K' }, usd: 0.06 }] }, {}, { quality: { default: 'medium' }, resolution: { default: '1K' } }), 0.06);
 assert.equal(estimateUsd({ kind: 'per_second', tiers: [{ criteria: { resolution: '480p' }, usd: 0.05 }] }, { resolution: '480p' }, {}, { n: 1, duration: 5 }), 0.25);
 assert.ok(parsePerSecond(samples.wan30[0])?.length === 3);
+assert.equal(falActualCost({ usage: { cost: 0.0413468 } }), 0.0413468);
+assert.equal(falActualCost({ usage: {} }), null);
+assert.equal(falActualCost({}), null);
 console.log('✅ forge-core self-test passed');
