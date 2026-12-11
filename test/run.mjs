@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // forge-core 自检：价格解析/估价（用真实 fal 目录价文本样本；不联网）
 import assert from 'node:assert/strict';
-import { calibrateModelPrice, estimateUsd, parsePerSecond, falActualCost } from '../forge-core.mjs';
+import { calibrateModelPrice, estimateUsd, parsePerSecond, falActualCost, probeFalAuth, probeReplicateAuth } from '../forge-core.mjs';
 
 const samples = {
   wan30: ['For every second of video you generate, you will be charged **$0.05** **480p**, **$0.10** **720p**, or **$0.20** **1080p**. For example, a **5s** video at **720p** will cost **$0.50**.'],
@@ -25,4 +25,11 @@ assert.ok(parsePerSecond(samples.wan30[0])?.length === 3);
 assert.equal(falActualCost({ usage: { cost: 0.0413468 } }), 0.0413468);
 assert.equal(falActualCost({ usage: {} }), null);
 assert.equal(falActualCost({}), null);
+// 鉴权探测：无 key 时必须立刻返回 missing_key（不发网络请求）
+const pf = await probeFalAuth({});
+assert.equal(pf.ok, false);
+assert.equal(pf.reason, 'missing_key');
+const pr = await probeReplicateAuth({});
+assert.equal(pr.ok, false);
+assert.equal(pr.reason, 'missing_key');
 console.log('✅ forge-core self-test passed');
