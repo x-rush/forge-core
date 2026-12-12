@@ -1,0 +1,30 @@
+name: publish
+
+# 发布到 npm：推送 tag 时触发（需要仓库 secret NPM_TOKEN）
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Self-test
+        run: node test/run.mjs
+      - name: Verify the tarball contents
+        run: npm pack --dry-run
+      - name: Publish
+        if: env.NODE_AUTH_TOKEN != ''
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance

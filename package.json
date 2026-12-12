@@ -1,13 +1,34 @@
 {
   "name": "@x-rush/forge-core",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-dependency shared core for the forge family (fal/Replicate transports, price parsing, schema harvesting, registry sync)",
   "type": "module",
   "main": "forge-core.mjs",
   "exports": "./forge-core.mjs",
-  "files": ["forge-core.mjs"],
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node test/run.mjs" },
+  "files": [
+    "forge-core.mjs"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
   "license": "MIT",
-  "private": false
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/x-rush/forge-core.git"
+  },
+  "keywords": [
+    "fal",
+    "replicate",
+    "ai",
+    "agent",
+    "cli",
+    "zero-dependency",
+    "price-parser"
+  ],
+  "author": "Rushing Lee (x-rush)",
+  "homepage": "https://github.com/x-rush/forge-core"
 }
