@@ -1,5 +1,36 @@
 # forge-core
 
+**The shared zero-dependency core behind [image-forge](https://github.com/x-rush/image-forge), [video-forge](https://github.com/x-rush/video-forge) and [music-forge](https://github.com/x-rush/music-forge).** One file, no dependencies, vendored into each skill with a sha256 lock.
+
+It exists because the same three problems were being solved three times: talking to fal's queue and Replicate's predictions API, turning catalogue *text* into a usable price, and harvesting endpoint schemas without a token.
+
+```js
+import { createFal, createReplicate, falActualCost, estimateUsd, harvestFal } from './forge-core.mjs';
+
+const fal = createFal({ apiKey: process.env.FAL_KEY });
+const { task_id, urls, actual_cost_usd } = await fal.generate({ endpoint, body });   // real charge when the provider reports usage.cost
+const rep = createReplicate({ apiKey: process.env.REPLICATE_API_TOKEN });
+await rep.generate({ slug, body });                                                 // official models + Prefer: wait + Files API
+```
+
+What is in it:
+
+| Area | Exports |
+|---|---|
+| Transports | `createFal`, `createReplicate`, `parseFalUrls`, `parseReplicateOutput`, `probeFalAuth`, `probeReplicateAuth` |
+| Money | `falActualCost`, `parsePerSecond`, `parsePerImage`, `parseImageGrid`, `promoInfo`, `isTokenPricing`, `estimateUsd`, `calibrateModelPrice` |
+| Harvesting (no token) | `harvestFalEndpoint`, `harvestFal`, `harvestReplicateSlug`, `normalizeOpenapi`, `normalizeReplicateSchema` |
+| Registry | `syncFalRegistry`, `checkRegistryAgainstSchemas` |
+
+Auth probes are read-only by design: fal is checked with a status request for a fake task id (401 = bad key, 404 = good key) and Replicate with `/v1/account` — neither can submit a job, so neither can be billed.
+
+Vendoring: each skill ships `lib/forge-core.mjs` plus `lib/forge-core.sha256` and `lib/FORGE_CORE_COMMIT`; `scripts/sync-core.mjs` refreshes them and each skill's `verify.mjs` asserts the hash.
+
+Run `node test/run.mjs` for the self-test. MIT.
+
+By [@xrushai](https://x.com/xrushai) · [x-rush.ai](https://x-rush.ai)
+
+---
 forge 家族（image-forge / video-forge / music-forge）共用的**零依赖**基础层：通道传输、价格解析、schema 采集、registry 同步与校验助手。
 
 不发布 npm 包；各 skill 以 **vendoring** 方式使用（`lib/forge-core.mjs` + sha256 锁），因此克隆即用、无需安装。
