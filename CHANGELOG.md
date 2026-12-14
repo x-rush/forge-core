@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.1 — 2026-12-14
+## 1.2.2 — 2026-12-14
 
 - **首发 npm**：`@x-rush/forge-core` 已发布到 registry.npmjs.org（MIT，27 个导出，零依赖，单文件 36KB）
 - 修正 `VERSION` 常量与 `package.json` 不一致（此前构建时报 1.1.0、包版本是 1.2.0）
