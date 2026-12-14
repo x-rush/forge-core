@@ -1,8 +1,14 @@
 # forge-core
 
+[![npm](https://img.shields.io/npm/v/@x-rush/forge-core?color=5DEFFF&label=npm)](https://www.npmjs.com/package/@x-rush/forge-core)
+
 **The shared zero-dependency core behind [image-forge](https://github.com/x-rush/image-forge), [video-forge](https://github.com/x-rush/video-forge) and [music-forge](https://github.com/x-rush/music-forge).** One file, no dependencies, vendored into each skill with a sha256 lock.
 
 It exists because the same three problems were being solved three times: talking to fal's queue and Replicate's predictions API, turning catalogue *text* into a usable price, and harvesting endpoint schemas without a token.
+
+```bash
+npm i @x-rush/forge-core        # or: deno add npm:@x-rush/forge-core
+```
 
 ```js
 import { createFal, createReplicate, falActualCost, estimateUsd, harvestFal } from './forge-core.mjs';
@@ -50,6 +56,10 @@ forge 家族（image-forge / video-forge / music-forge）共用的**零依赖**�
 | `checkRegistryAgainstSchemas` | registry ↔ schema ↔ 价格档一致性断言（供各 skill 的 `verify.mjs` 复用） |
 
 ## 使用（在 skill 中）
+
+```bash
+npm i @x-rush/forge-core        # or: deno add npm:@x-rush/forge-core
+```
 
 ```js
 import { createFal, createReplicate } from '../lib/forge-core.mjs';

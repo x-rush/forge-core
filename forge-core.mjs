@@ -14,7 +14,7 @@
  */
 import { readFileSync } from 'node:fs';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.1';
 export const HARVESTED_AT = () => new Date().toISOString();
 
 // ============================== utils ==============================

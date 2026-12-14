@@ -1,6 +1,6 @@
 {
   "name": "@x-rush/forge-core",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Zero-dependency shared core for the forge family (fal/Replicate transports, price parsing, schema harvesting, registry sync)",
   "type": "module",
   "main": "forge-core.mjs",
